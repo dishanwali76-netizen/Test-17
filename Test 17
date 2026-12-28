@@ -1,0 +1,52 @@
+-- REAPER HUB | GUI + HITBOX EXPANDER
+local P=game:GetService("Players")
+local U=game:GetService("UserInputService")
+local L=P.LocalPlayer
+local G=L:WaitForChild("PlayerGui")
+local T=game:GetService("TweenService")
+
+if G:FindFirstChild("ReaperHub") then
+ G.ReaperHub:Destroy()
+end
+
+local C=Color3.fromRGB(245,48,58)
+local dark=Color3.fromRGB(24,5,8)
+local panel=Color3.fromRGB(42,10,14)
+local card=Color3.fromRGB(68,16,22)
+local white=Color3.fromRGB(255,255,255)
+local gray=Color3.fromRGB(170,120,125)
+
+local function corner(o,r)
+ local x=Instance.new("UICorner",o)
+ x.CornerRadius=UDim.new(0,r)
+ return x
+end
+
+local function stroke(o,c)
+ local x=Instance.new("UIStroke",o)
+ x.Color=c or C
+ return x
+end
+
+local function tween(o,props,t)
+ local tw=T:Create(o,TweenInfo.new(t or 0.15,Enum.EasingStyle.Quad),props)
+ tw:Play()
+ return tw
+end
+
+local function btn(p,t,y,h)
+ local b=Instance.new("TextButton",p)
+ b.Size=UDim2.new(1,-12,0,h or 34)
+ b.Position=UDim2.fromOffset(6,y)
+ b.Text=t
+ b.TextColor3=white
+ b.BackgroundColor3=card
+ b.Font=Enum.Font.GothamBold
+ b.TextSize=12
+ b.AutoButtonColor=false
+ corner(b,9)
+ stroke(b)
+ return b
+end
+
+local orb=btn(gui or G,"R",0,56)
